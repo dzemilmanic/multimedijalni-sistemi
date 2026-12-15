@@ -1,0 +1,36 @@
+/*
+Theme Name: Nature Island
+Description: Tema za projekat iz multimedije.
+Version: 1.0
+Text Domain: nature-island
+*/
+:root{--navy:#0a2472;--sky:#c3e8ff;--pale:#f0f9ff;--sun:#dfc926;--blue:#3d8bfd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',sans-serif;color:#333;line-height:1.7}
+h1,h2,h3,.brand,blockquote{font-family:'Prata',serif;color:var(--navy);font-weight:400;line-height:1.3}
+a{color:var(--navy);text-decoration:none}
+.wrap{width:min(1100px,90%);margin:auto}
+.top{background:var(--sky);padding:20px 0}
+.top .wrap,.foot .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.brand{font-size:1.4rem}
+.menu ul,.top nav ul{display:flex;flex-wrap:wrap;gap:24px;list-style:none}
+.hero{background:var(--sky);text-align:center;padding-top:60px;overflow:hidden}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem)}
+.hero h1 small{display:block;font-size:60%}
+.btn{display:inline-block;margin-top:20px;padding:10px 28px;border:2px solid var(--navy);border-radius:30px;background:#fff}
+.btn:hover,.btn:focus-visible{background:var(--navy);color:#fff}
+.scene{display:block;width:100%;height:220px;margin-top:40px}
+section.pad{padding:70px 0;text-align:center}
+.alt{background:var(--pale)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:30px}
+.stats .grid{margin:0;gap:0}
+.stats .grid>div+div{border-left:1px solid #999}
+.stats strong{font:2rem 'Prata',serif;color:var(--navy)}
+.art{aspect-ratio:1;border-radius:10px;background:var(--sky) center/cover;margin-bottom:12px}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;text-align:left}
+.why .art{margin:0;aspect-ratio:4/5}
+cite{display:block;margin-top:16px;font-style:normal;font-size:.85rem}
+.contact{background:#5ec5fb center/cover;min-height:340px}
+.foot{padding:30px 0;font-size:.9rem}
+@media(max-width:700px){.grid,.why{grid-template-columns:1fr}.stats .grid>div+div{border:0;margin-top:20px}}
