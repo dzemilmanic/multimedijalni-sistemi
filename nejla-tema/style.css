@@ -1,0 +1,47 @@
+/*
+Theme Name: Nejla Tema
+Description: Tema za projekat iz multimedijalnih sistema.
+Version: 1.0
+Text Domain: nejla-tema
+*/
+:root{--accent:#e8b44c;--dark:#1d3130;--bg:#f2f6f5;--text:#555}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 system-ui,sans-serif}
+a{color:#147b7b;text-decoration:none}
+img{max-width:100%;height:auto}
+h1,h2,h3{font-family:Georgia,serif;color:var(--dark);line-height:1.2}
+.wrap{width:min(1140px,92%);margin:auto}
+
+.topbar{position:absolute;left:0;right:0;z-index:5;padding:20px 0;background:rgba(0,0,0,.25)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.topbar a{color:#fff}
+.brand{font:700 24px Georgia,serif}
+.menu ul{display:flex;flex-wrap:wrap;gap:30px;list-style:none;margin:0;padding:0}
+.menu .current-menu-item a,.menu .current_page_item a{color:var(--accent)}
+.toggle{background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(300px,85%);background:var(--dark);color:#fff;padding:60px 25px;z-index:20;overflow:auto;transform:translateX(100%);visibility:hidden;transition:.3s}
+.panel.open{transform:none;visibility:visible}
+.panel a,.panel h3{color:#fff}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:var(--dark) center/cover;box-shadow:inset 0 0 0 100vmax rgba(0,0,0,.3);padding:80px 20px}
+.hero.small{min-height:320px}
+.hero h1{color:#fff;font-size:clamp(34px,6vw,84px);animation:rise 1.2s ease both}
+.down{color:#fff;font-size:34px}
+@keyframes rise{from{opacity:0;transform:translateY(30px);letter-spacing:.1em}}
+
+.layout{display:grid;grid-template-columns:2fr 1fr;gap:50px;padding:70px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:30px;align-items:start}
+.card,.entry{background:#fff;padding:35px}
+.meta{font-size:14px;color:#888;display:flex;flex-wrap:wrap;gap:15px}
+.button{display:inline-block;border:2px solid var(--accent);padding:10px 28px;font-weight:700;color:var(--dark)}
+.button:hover{background:var(--accent)}
+.sidebar ul{list-style:none;padding:0}
+input[type=search]{padding:12px;border:1px solid #ccc;max-width:100%}
+input[type=submit],button[type=submit]{padding:12px 22px;border:0;background:#333;color:#fff}
+
+footer{background:var(--dark);color:#ddd;text-align:center;padding:50px 0}
+.totop{position:fixed;right:25px;bottom:25px;width:55px;height:55px;border:0;background:#fff;box-shadow:0 2px 10px #0002;font-size:24px;cursor:pointer;display:none}
+.totop.show{display:block}
+
+@media(max-width:780px){.layout{grid-template-columns:1fr}.menu{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
