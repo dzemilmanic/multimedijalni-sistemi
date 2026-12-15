@@ -1,0 +1,36 @@
+Zadatak 2: Najnovije objave
+Šta student pravi: plugin MS Najnovije objave. Za razliku od prve vježbe, ovdje sadržaj dolazi iz WordPressa. Oznaka [ms_najnovije broj="2"] prikazuje dvije najnovije objavljene objave, s naslovima koji se otvaraju klikom. Student može staviti dvije različite oznake na istu stranicu i odmah vidjeti kako atribut broj mijenja rezultat.
+Prompt za AI primer:
+Napravi samostalni WordPress plugin „MS Najnovije objave“.
+Folder je ms-najnovije, a glavni fajl je ms-najnovije.php.
+
+Registruj shortcode [ms_najnovije broj="3"]. Neka pomoću WP_Query
+prikaže samo objavljene objave, od najnovije prema najstarijoj,
+kao listu naslova s linkovima. Podrazumijevani broj je 3.
+Ako je atribut neispravan ili izvan raspona 1–10, koristi 3.
+Ako nema objavljenih objava, prikaži razumljivu poruku.
+
+Daj puni PHP fajl, pravilno obradi vrijednosti pri ispisu
+i vrati prethodno stanje objave nakon upita uz wp_reset_postdata().
+Objasni gdje se čita atribut, gdje se izvršava upit i kako
+se za svaku objavu dobija link.
+
+
+Detaljnije:
+U drugom času objave prvo napraviš ti u WordPressu. Plugin koji generiše AI zatim ih pronađe i prikaže na stranici „Test pluginova“.
+1. Odakle dolaze objave?
+U lijevom meniju WordPress administracije idi na Objave → Dodaj novu. Upiši naslov, dodaj jednu rečenicu teksta i klikni Objavi. Tako jednu za drugom objavi ove tri probne objave:
+1. Uvod u multimediju
+2. Slika i zvuk
+3. Video na webu
+WordPress ih čuva u bazi tvog lokalnog sajta. Pošto si „Video na webu“ objavio posljednju, ona je najnovija.
+2. Gdje se vidi rezultat plugina?
+Nakon što aktiviraš plugin MS Najnovije objave, idi na Stranice → Dodaj novu i napravi stranicu „Test pluginova“. Na toj stranici klikni +, pronađi blok Shortcode i u njega upiši: wordpress.org
+[ms_najnovije broj="2"]
+
+Objavi stranicu i klikni Pogledaj stranicu. Plugin treba da prikaže dva naslova, svaki kao link do pune objave:
+1. Video na webu
+2. Slika i zvuk
+Dakle, objave su sadržaj koji unosiš, a „Test pluginova“ je stranica na kojoj prikazuješ listu tog sadržaja.
+3. Kako plugin dobija te dvije objave?
+Kada WordPress naiđe na [ms_najnovije broj="2"], pozove funkciju iz plugina. Funkcija pročita broj="2" i pomoću WP_Query zatraži od WordPressa dvije najnovije objavljene objave. Za svaku uzme naslov i link, pa vrati listu koja se prikaže na mjestu shortcodea.
