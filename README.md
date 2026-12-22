@@ -1,3 +1,3 @@
 # Multimedijalni sistemi
 
-https://claude.ai/chat/4bc05356-4873-48c6-b68c-60f10a8baede
+Link chata za sva 3 plugina: https://claude.ai/share/a0cdfa03-a083-4c64-894f-8ea2df63c4ee
