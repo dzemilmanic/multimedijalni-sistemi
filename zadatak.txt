@@ -1,0 +1,22 @@
+Zadatak — WordPress sajt za studentski filmski festival
+Uz pomoć AI alata izradite novi WordPress plugin i novu WordPress temu za festival kratkih filmova. Organizator treba da može unositi filmove kroz WordPress administraciju, a posjetilac da pregleda program festivala, izabere žanr i otvori stranicu pojedinačnog filma.
+1. Izradite plugin „Program festivala“
+Plugin treba da u WordPress administraciju doda meni Filmovi. Za svaki film omogućite unos sljedećih podataka:
+- naslov i opis,
+- plakat kao istaknutu sliku,
+- žanr, npr. dokumentarni, animirani ili igrani,
+- trajanje u minutima kao posebno polje,
+- video koji se dodaje u sadržaj filma kroz WordPress editor.
+Aktivirajte plugin i unesite najmanje tri filma iz najmanje dva različita žanra. Bar jednom filmu dodajte probni video. Provjerite da se žanr i trajanje pravilno sačuvaju kada ponovo otvorite film u administraciji.
+2. Izradite temu „Filmski festival“
+Napravite novu temu koja prikazuje podatke iz plugina. Tema treba da ima sljedeće prikaze:
+Prikaz	Obavezni sadržaj
+Početna stranica	Naziv festivala, kratak uvod i dugme Pogledaj program.
+Program festivala	Kartice s plakatom, naslovom, žanrom i trajanjem. Klik na karticu otvara stranicu filma. Iznad kartica prikažite linkove do žanrova.
+Stranica žanra	Kartice samo onih filmova koji pripadaju odabranom žanru.
+Stranica filma	Naslov, plakat, žanr, trajanje, opis i video ako je dodat.
+Na širokom ekranu prikažite kartice u tri kolone, a na uskom u jednoj. Film bez plakata treba da zadrži čitljiv naslov i ispravan link.
+3. Testirajte i predajte projekat
+Radite po dosadašnjem principu. Prvo formulišite zahtjeve za plugin i pošaljite ih AI alatu. Nakon što plugin proradi, u zahtjevu za temu navedite kako su u pluginu nazvani tip sadržaja, žanr i polje za trajanje. Sačuvajte sve promptove, uključujući one koje koristite za ispravke.
+
+Za završnu provjeru objavite četvrti film. Provjerite da se pojavi u programu i na stranici odgovarajućeg žanra. Otvorite njegovu stranicu, testirajte reprodukciju na filmu koji ima video i provjerite raspored kartica na uskom ekranu
