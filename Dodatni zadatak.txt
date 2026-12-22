@@ -1,0 +1,15 @@
+Dodatni zadatak — Nagrada publike i rang-lista filmova
+Proširite festivalski sajt tako da prijavljeni korisnici mogu da glasaju za omiljeni film, a organizator može da otvori ili zatvori glasanje i pregleda rezultate u WordPress administraciji.
+1. Proširite plugin „Program festivala“
+- Svaki prijavljeni korisnik ima jedan glas za cijeli festival. Dok je glasanje otvoreno, može da prebaci glas na drugi film. Prebacivanjem glasa prethodni film gubi jedan glas, a novi dobija jedan.
+- Glasove čuvajte u posebnoj tabeli u WordPress bazi. Baza treba da dozvoli samo jedan zapis po korisniku, čak i ako korisnik brzo klikne više puta.
+- Na serveru provjerite da li je korisnik prijavljen, da li je glasanje otvoreno i da li izabrani film postoji i ima status objavljeno.
+- U administraciji dodajte ekran Filmovi → Glasanje sa opcijom za otvaranje i zatvaranje glasanja, ukupnim brojem glasova i tabelom rezultata po filmovima.
+2. Proširite temu „Filmski festival“
+- Na stranici pojedinačnog filma dodajte dugme Glasaj za ovaj film. Glasanje treba da radi bez ponovnog učitavanja stranice, pomoću AJAX-a. Nakon uspješnog glasanja prikažite poruku „Vaš glas je zabilježen“ i ažurirajte broj glasova za taj film.
+- Ako korisnik još nije prijavljen, prikažite mu link za prijavu. Ako je već glasao za taj film, prikažite oznaku „Vaš izbor“.
+- Na početnoj stranici dodajte sekciju „Nagrada publike“ koja prikazuje do tri filma s najviše glasova. Pri jednakom broju glasova poredajte filmove abecedno. Ako još nema glasova, prikažite poruku „Glasanje je otvoreno“ ili „Glasanje je zatvoreno“, prema podešavanju organizatora.
+3. Dokažite da sistem radi
+Testirajte s dva korisnička naloga i dva filma. Neka oba korisnika prvo glasaju za isti film. Rezultat treba da bude 2 : 0. Zatim neka jedan korisnik prebaci glas na drugi film. Rezultat treba da postane 1 : 1, a ukupan broj glasova da ostane 2. Na kraju zatvorite glasanje iz administracije i provjerite da pokušaj promjene glasa sa stranice koja je ostala otvorena prije zatvaranja ne mijenja rezultate.
+
+Radite uz pomoć AI alata u tri koraka: čuvanje i provjera glasa → dugme i AJAX → administracija i rang-lista. Poslije svakog koraka testirajte rezultat. Uz kod na grani -projekat predajte korištene promptove i kratku evidenciju testova.
