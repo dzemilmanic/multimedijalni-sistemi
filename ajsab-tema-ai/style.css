@@ -1,0 +1,651 @@
+/*
+Theme Name: Ajsab Tema AI
+Author: ajsab
+Description: Jednostavna blog tema za vežbu iz Multimedijalnih sistema. Kartice postova u mreži, meni sa hamburgerom na telefonu, navigacija između postova, komentari, pretraga i dugme za povratak na vrh.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: ajsab-tema-ai
+*/
+
+:root {
+	--boja-tekst: #334155;
+	--boja-naslov: #1e293b;
+	--boja-link: #1e6ad6;
+	--boja-link-hover: #1552a8;
+	--boja-pozadina: #f0f5fa;
+	--boja-kartica: #ffffff;
+	--boja-ivica: #e2e8f0;
+	--sirina: 1200px;
+	--radius: 6px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+	font-size: 17px;
+	line-height: 1.7;
+	color: var(--boja-tekst);
+	background: var(--boja-pozadina);
+}
+
+a {
+	color: var(--boja-link);
+	text-decoration: none;
+}
+
+a:hover,
+a:focus {
+	color: var(--boja-link-hover);
+	text-decoration: underline;
+}
+
+h1, h2, h3, h4 {
+	color: var(--boja-naslov);
+	line-height: 1.3;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+.screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+.kontejner {
+	max-width: var(--sirina);
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+	background: #fff;
+	border-bottom: 1px solid var(--boja-ivica);
+}
+
+.site-header .kontejner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 90px;
+	gap: 20px;
+}
+
+.site-title {
+	margin: 0;
+	font-size: 1.75rem;
+	font-weight: 600;
+}
+
+.site-title a {
+	color: var(--boja-naslov);
+}
+
+.site-title a:hover {
+	text-decoration: none;
+	color: var(--boja-link);
+}
+
+.site-description {
+	margin: 0;
+	font-size: 0.9rem;
+	color: #64748b;
+}
+
+.glavni-meni ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	gap: 28px;
+}
+
+.glavni-meni a {
+	color: var(--boja-tekst);
+	font-size: 1rem;
+}
+
+.glavni-meni a:hover,
+.glavni-meni .current-menu-item > a,
+.glavni-meni .current_page_item > a {
+	color: var(--boja-link);
+	text-decoration: none;
+}
+
+/* Podmeniji */
+.glavni-meni li {
+	position: relative;
+}
+
+.glavni-meni ul ul {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	min-width: 200px;
+	flex-direction: column;
+	gap: 0;
+	background: #fff;
+	border: 1px solid var(--boja-ivica);
+	padding: 8px 0;
+	z-index: 50;
+}
+
+.glavni-meni ul ul a {
+	display: block;
+	padding: 6px 16px;
+}
+
+.glavni-meni li:hover > ul,
+.glavni-meni li:focus-within > ul {
+	display: flex;
+}
+
+.hamburger {
+	display: none;
+	background: none;
+	border: 0;
+	padding: 8px;
+	cursor: pointer;
+	color: var(--boja-link);
+}
+
+.hamburger-linija {
+	display: block;
+	width: 24px;
+	height: 2px;
+	margin: 5px 0;
+	background: currentColor;
+	transition: transform 0.2s, opacity 0.2s;
+}
+
+.hamburger[aria-expanded="true"] .hamburger-linija:nth-child(1) {
+	transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger[aria-expanded="true"] .hamburger-linija:nth-child(2) {
+	opacity: 0;
+}
+
+.hamburger[aria-expanded="true"] .hamburger-linija:nth-child(3) {
+	transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ---------- Glavni sadržaj ---------- */
+
+.site-main {
+	padding: 60px 0;
+}
+
+.naslov-arhive {
+	margin: 0 0 30px;
+	font-size: 1.6rem;
+}
+
+.opis-arhive {
+	margin: -20px 0 30px;
+}
+
+/* Mreža kartica */
+.mreza-postova {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 30px;
+}
+
+.kartica {
+	background: var(--boja-kartica);
+	border-radius: var(--radius);
+	padding: 36px;
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+	transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.kartica:hover {
+	box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+	transform: translateY(-2px);
+}
+
+.kartica-slika {
+	display: block;
+	margin: -36px -36px 24px;
+}
+
+.kartica-slika img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.kategorije {
+	font-size: 0.95rem;
+	font-weight: 600;
+	margin-bottom: 10px;
+}
+
+.kartica-naslov {
+	margin: 0 0 12px;
+	font-size: 1.5rem;
+	font-weight: 500;
+}
+
+.kartica-naslov a {
+	color: var(--boja-naslov);
+}
+
+.kartica-naslov a:hover {
+	color: var(--boja-link);
+	text-decoration: none;
+}
+
+.meta {
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: var(--boja-link);
+	margin-bottom: 16px;
+}
+
+.kartica-izvod p {
+	margin: 0;
+}
+
+.nema-postova {
+	background: var(--boja-kartica);
+	padding: 36px;
+	border-radius: var(--radius);
+}
+
+/* Paginacija */
+.pagination {
+	margin-top: 40px;
+}
+
+.pagination .nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: center;
+}
+
+.pagination .page-numbers {
+	padding: 6px 14px;
+	background: #fff;
+	border-radius: var(--radius);
+}
+
+.pagination .current {
+	background: var(--boja-link);
+	color: #fff;
+}
+
+/* ---------- Pojedinačni post / stranica ---------- */
+
+.jedan-post {
+	max-width: 900px;
+	margin: 0 auto;
+}
+
+.clanak {
+	background: var(--boja-kartica);
+	border-radius: var(--radius);
+	padding: 60px;
+}
+
+.clanak-naslov {
+	margin: 0 0 12px;
+	font-size: 2.6rem;
+}
+
+.clanak-slika {
+	margin: 0 0 30px;
+}
+
+.clanak-sadrzaj {
+	margin-top: 30px;
+}
+
+.clanak-sadrzaj ul,
+.clanak-sadrzaj ol {
+	padding-left: 1.4em;
+}
+
+.clanak-sadrzaj li {
+	margin-bottom: 0.6em;
+}
+
+.clanak-tagovi {
+	margin-top: 30px;
+	font-size: 0.9rem;
+}
+
+/* Prethodni / sledeći */
+.post-navigation {
+	margin: 40px 0;
+}
+
+.post-navigation .nav-links {
+	display: flex;
+	justify-content: space-between;
+	gap: 20px;
+}
+
+.post-navigation .nav-previous,
+.post-navigation .nav-next {
+	flex: 1;
+}
+
+.post-navigation .nav-next {
+	text-align: right;
+	border-left: 1px solid var(--boja-ivica);
+	padding-left: 20px;
+}
+
+.post-navigation a {
+	color: var(--boja-tekst);
+}
+
+.post-navigation a:hover {
+	color: var(--boja-link);
+	text-decoration: none;
+}
+
+.nav-oznaka {
+	display: block;
+	font-size: 0.85rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--boja-naslov);
+}
+
+.nav-naslov {
+	display: block;
+}
+
+/* ---------- Komentari ---------- */
+
+.komentari {
+	background: var(--boja-kartica);
+	border-radius: var(--radius);
+	padding: 60px;
+}
+
+.komentari-naslov,
+.comment-reply-title {
+	margin-top: 0;
+	font-size: 1.6rem;
+}
+
+.lista-komentara {
+	list-style: none;
+	padding: 0;
+	margin: 0 0 40px;
+}
+
+.lista-komentara .children {
+	list-style: none;
+	padding-left: 30px;
+}
+
+.lista-komentara .comment-body {
+	padding: 20px 0;
+	border-bottom: 1px solid var(--boja-ivica);
+}
+
+.comment-author .avatar {
+	border-radius: 50%;
+	vertical-align: middle;
+	margin-right: 8px;
+}
+
+.comment-metadata {
+	font-size: 0.85rem;
+}
+
+.comment-awaiting-moderation {
+	font-style: italic;
+	color: #b45309;
+}
+
+.comment-form label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form input[type="url"],
+.comment-form textarea,
+.search-field {
+	width: 100%;
+	padding: 12px 14px;
+	font: inherit;
+	color: inherit;
+	border: 1px solid #cbd5e1;
+	border-radius: 2px;
+	background: #fff;
+}
+
+.comment-form textarea {
+	min-height: 200px;
+}
+
+.comment-form .comment-form-cookies-consent label {
+	display: inline;
+	font-weight: 400;
+}
+
+.dugme,
+.comment-form .submit,
+.search-submit {
+	display: inline-block;
+	padding: 14px 44px;
+	font: inherit;
+	color: #fff;
+	background: var(--boja-link);
+	border: 0;
+	border-radius: 2px;
+	cursor: pointer;
+}
+
+.dugme:hover,
+.comment-form .submit:hover,
+.search-submit:hover {
+	background: var(--boja-link-hover);
+	color: #fff;
+	text-decoration: none;
+}
+
+/* Pretraga */
+.search-form {
+	display: flex;
+	gap: 10px;
+	margin-bottom: 30px;
+}
+
+.search-form label {
+	flex: 1;
+}
+
+.search-submit {
+	padding: 12px 24px;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+	background: #fff;
+	border-top: 1px solid var(--boja-ivica);
+	padding: 40px 0;
+	text-align: center;
+}
+
+.site-footer p {
+	margin: 0;
+}
+
+/* Dugme za povratak na vrh */
+.na-vrh {
+	position: fixed;
+	right: 20px;
+	bottom: 20px;
+	width: 44px;
+	height: 44px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--boja-link);
+	color: #fff;
+	border: 0;
+	border-radius: 2px;
+	cursor: pointer;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.3s, visibility 0.3s;
+	z-index: 100;
+}
+
+.na-vrh.vidljivo {
+	opacity: 1;
+	visibility: visible;
+}
+
+.na-vrh:hover {
+	background: var(--boja-link-hover);
+}
+
+/* ---------- Gutenberg poravnanja ---------- */
+
+.alignleft {
+	float: left;
+	margin: 0 20px 20px 0;
+}
+
+.alignright {
+	float: right;
+	margin: 0 0 20px 20px;
+}
+
+.aligncenter {
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.wp-caption-text,
+figcaption {
+	font-size: 0.85rem;
+	color: #64748b;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1000px) {
+	.mreza-postova {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 921px) {
+	.hamburger {
+		display: block;
+	}
+
+	.site-header .kontejner {
+		flex-wrap: wrap;
+		min-height: 70px;
+	}
+
+	.glavni-meni {
+		display: none;
+		width: 100%;
+		padding-bottom: 16px;
+	}
+
+	.glavni-meni.otvoren {
+		display: block;
+	}
+
+	.glavni-meni ul {
+		flex-direction: column;
+		gap: 0;
+	}
+
+	.glavni-meni a {
+		display: block;
+		padding: 10px 0;
+		border-top: 1px solid var(--boja-ivica);
+	}
+
+	.glavni-meni ul ul {
+		display: block;
+		position: static;
+		border: 0;
+		padding: 0 0 0 16px;
+	}
+}
+
+@media (max-width: 600px) {
+	body {
+		font-size: 16px;
+	}
+
+	.site-main {
+		padding: 30px 0;
+	}
+
+	.kontejner {
+		padding: 0 4px;
+	}
+
+	.mreza-postova {
+		grid-template-columns: 1fr;
+		gap: 20px;
+	}
+
+	.kartica {
+		padding: 24px;
+	}
+
+	.kartica-slika {
+		margin: -24px -24px 20px;
+	}
+
+	.clanak,
+	.komentari {
+		padding: 24px;
+	}
+
+	.clanak-naslov {
+		font-size: 2rem;
+	}
+
+	/* Na telefonu samo PRETHODNI / SLEDEĆI, bez naslova */
+	.post-navigation .nav-naslov {
+		display: none;
+	}
+
+	.post-navigation {
+		padding: 0 20px;
+	}
+}
