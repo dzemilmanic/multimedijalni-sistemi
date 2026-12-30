@@ -54,6 +54,19 @@ Nazivi iz plugina:
 - Nakon ponovnog otvaranja filmova žanr i trajanje ostaju sačuvani.
 - Adrese `/filmovi/`, `/filmovi/<film>/` i `/zanr/<zanr>/` vraćaju stranicu (200).
 
+## Evidencija testova — završna provjera
+
+Četvrti film: **Putovanje kroz vrijeme** (Igrani, 15 min, bez plakata, bez videa).
+
+| # | Provjera | Rezultat | Screenshot |
+|---|---|---|---|
+| 1 | Novi film se pojavio u programu (4 kartice) | OK | `screenshots/zavrsni-1-program-4-filma.png` |
+| 2 | Novi film je na stranici žanra Igrani, i samo on | OK | `screenshots/zavrsni-2-zanr-igrani.png` |
+| 3 | Stranica novog filma se otvara: naslov, žanr, trajanje, opis | OK | `screenshots/zavrsni-3-novi-film.png` |
+| 4 | Film bez plakata: kartica ima čitljiv naslov i ispravan link | OK | `screenshots/zavrsni-1-program-4-filma.png` |
+| 5 | Stranica novog filma na uskom ekranu | OK | `screenshots/zavrsni-4-novi-film-uzak-ekran.png` |
+| 6 | Reprodukcija videa na filmu „Zečja avantura“ | OK | `screenshots/zavrsni-5-reprodukcija-videa.png` |
+
 ## Promptovi za ispravke
 
 Nije bilo potrebe za ispravkama.
