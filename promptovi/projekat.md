@@ -66,6 +66,7 @@ Nazivi iz plugina:
 | 4 | Film bez plakata: kartica ima čitljiv naslov i ispravan link | OK | `screenshots/zavrsni-1-program-4-filma.png` |
 | 5 | Stranica novog filma na uskom ekranu | OK | `screenshots/zavrsni-4-novi-film-uzak-ekran.png` |
 | 6 | Reprodukcija videa na filmu „Zečja avantura“ | OK | `screenshots/zavrsni-5-reprodukcija-videa.png` |
+| 7 | Program s 4 filma na uskom ekranu: kartice u jednoj koloni | OK | `screenshots/zavrsni-6-program-uzak-ekran-1.png`, `-2.png` |
 
 ## Promptovi za ispravke
 
